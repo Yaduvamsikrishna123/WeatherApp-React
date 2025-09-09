@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Weather App Design System - Beautiful, responsive, and weather-themed */
+
+@layer base {
+  :root {
+    /* Weather-themed backgrounds */
+    --background: 210 100% 97%;
+    --foreground: 215 25% 15%;
+
+    /* Glass morphism cards */
+    --card: 210 100% 100% / 0.15;
+    --card-foreground: 215 25% 15%;
+    --card-border: 210 50% 90% / 0.2;
+
+    --popover: 210 100% 100% / 0.95;
+    --popover-foreground: 215 25% 15%;
+
+    /* Sky-inspired primary colors */
+    --primary: 210 80% 55%;
+    --primary-foreground: 210 40% 98%;
+    --primary-light: 210 80% 65%;
+    --primary-dark: 210 80% 45%;
+
+    /* Soft secondary tones */
+    --secondary: 210 30% 85% / 0.3;
+    --secondary-foreground: 215 25% 15%;
+
+    --muted: 210 30% 90% / 0.5;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 45 100% 70%;
+    --accent-foreground: 215 25% 15%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 30% 85% / 0.3;
+    --input: 210 30% 95% / 0.5;
+    --ring: 210 80% 55%;
+
+    --radius: 1rem;
+
+    /* Weather gradients - Enhanced with vibrant colors */
+    --gradient-sunny: linear-gradient(135deg, #FF8C00, #FFA500, #FFD700);
+    --gradient-cloudy: linear-gradient(135deg, #2C3E50, #34495E, #4A5568);
+    --gradient-rainy: linear-gradient(135deg, #1A202C, #2D3748, #4A5568, #6B46C1);
+    --gradient-stormy: linear-gradient(135deg, #0F0F23, #1A1A2E, #16213E, #7B2CBF);
+    --gradient-snowy: linear-gradient(135deg, #E2E8F0, #CBD5E0, #A0AEC0);
+    --gradient-clear: linear-gradient(135deg, #87CEEB, #4682B4, #1E90FF);
+
+    /* Weather effects */
+    --shadow-glass: 0 8px 32px hsl(210 80% 55% / 0.1);
+    --shadow-elevated: 0 12px 40px hsl(210 80% 55% / 0.15);
+    --backdrop-blur: blur(20px);
+
+    /* Animation variables */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Night weather theme */
+    --background: 220 25% 10%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 25% 15% / 0.3;
+    --card-foreground: 210 40% 98%;
+    --card-border: 220 25% 25% / 0.3;
+
+    --popover: 220 25% 15% / 0.95;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 80% 65%;
+    --primary-foreground: 220 25% 10%;
+    --primary-light: 210 80% 75%;
+    --primary-dark: 210 80% 55%;
+
+    --secondary: 220 25% 25% / 0.4;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 25% 20% / 0.6;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 45 100% 70%;
+    --accent-foreground: 220 25% 10%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 25% 25% / 0.4;
+    --input: 220 25% 20% / 0.6;
+    --ring: 210 80% 65%;
+
+    /* Night weather gradients - Enhanced dark mode colors */
+    --gradient-sunny: linear-gradient(135deg, #FF6B35, #F7931E, #FFB347);
+    --gradient-cloudy: linear-gradient(135deg, #1A1A1A, #2D2D2D, #404040);
+    --gradient-rainy: linear-gradient(135deg, #0D1117, #161B22, #21262D, #553C9A);
+    --gradient-stormy: linear-gradient(135deg, #000000, #0F0F23, #1A1A2E, #6A0DAD);
+    --gradient-snowy: linear-gradient(135deg, #2D3748, #4A5568, #718096);
+    --gradient-clear: linear-gradient(135deg, #1E3A8A, #1E40AF, #3B82F6);
+
+    --shadow-glass: 0 8px 32px hsl(220 25% 5% / 0.3);
+    --shadow-elevated: 0 12px 40px hsl(220 25% 5% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-attachment: fixed;
+  }
+}
+
+/* Weather-specific animations and effects */
+@layer components {
+  .glass-card {
+    @apply bg-card/10 backdrop-blur-xl border border-card-border rounded-2xl shadow-[var(--shadow-glass)];
+    backdrop-filter: var(--backdrop-blur);
+  }
+  
+  .weather-gradient-sunny {
+    background: var(--gradient-sunny);
+  }
+  
+  .weather-gradient-cloudy {
+    background: var(--gradient-cloudy);
+  }
+  
+  .weather-gradient-rainy {
+    background: var(--gradient-rainy);
+  }
+  
+  .weather-gradient-stormy {
+    background: var(--gradient-stormy);
+  }
+  
+  .weather-gradient-snowy {
+    background: var(--gradient-snowy);
+  }
+  
+  .weather-gradient-clear {
+    background: var(--gradient-clear);
+  }
+
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .weather-particle {
+    position: absolute;
+    opacity: 0.7;
+    animation: fall linear infinite;
+  }
+  
+  .cloud-drift {
+    animation: drift 20s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes drift {
+  0% { transform: translateX(-100px); }
+  100% { transform: translateX(calc(100vw + 100px)); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.6); }
+}
